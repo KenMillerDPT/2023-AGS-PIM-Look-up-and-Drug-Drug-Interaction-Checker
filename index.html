@@ -278,12 +278,16 @@
     .search-row { flex-direction:column; }
     .summary-board { grid-template-columns:repeat(3,1fr); }
   }
+  .backlink { display:inline-flex; align-items:center; min-height:44px; font-weight:700; font-size:15px; text-decoration:none; color:#ffffff; }
+  .backlink:hover { text-decoration:underline; }
+  @media print { .backlink { display:none; } }
 </style>
 </head>
 <body>
 
 <!-- HEADER -->
 <header class="site-header">
+  <div class="header-inner" style="display:block;padding-top:0;padding-bottom:0"><a class="backlink" href="https://kenmillerdpt.github.io/KenMillerDPT/">&larr; All clinical tools</a></div>
   <div class="header-inner">
     <div class="musc-logo-mark">M</div>
     <div class="header-text">
@@ -1001,7 +1005,7 @@ function switchTab(id, btn) {
 
 // Init
 showSingleEmpty();
-document.getElementById("drugInput").focus();
+document.getElementById("drugInput").focus({preventScroll:true});
 </script>
 <script>
 /* ===== Usage counts (GoatCounter) =====
